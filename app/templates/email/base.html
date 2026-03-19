@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ subject | default("I.B.E. Innovative Bauelemente") }}</title>
+  <style type="text/css">
+    body { margin: 0; padding: 0; background-color: #f4f4f4; font-family: Arial, Helvetica, sans-serif; }
+    table { border-spacing: 0; }
+    td { padding: 0; }
+    img { border: 0; }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f4f4;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;">
+    <tr>
+      <td align="center" style="padding: 20px 0;">
+        <!-- Container -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:4px; overflow:hidden;">
+
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0066cc; padding:24px 30px; text-align:center;">
+              <h1 style="margin:0; color:#ffffff; font-size:22px; font-weight:bold;">
+                I.B.E. Innovative Bauelemente
+              </h1>
+              <p style="margin:6px 0 0 0; color:#cce0ff; font-size:13px;">
+                Schulungsplattform
+              </p>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:30px;">
+              {% block content %}{% endblock %}
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f0f0f0; padding:20px 30px; border-top:1px solid #dddddd;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="color:#777777; font-size:12px; line-height:18px;">
+                    <strong>I.B.E. Innovative Bauelemente</strong><br>
+                    E-Mail: <a href="mailto:info@ibe-innovativ.de" style="color:#0066cc; text-decoration:none;">info@ibe-innovativ.de</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="color:#999999; font-size:11px; padding-top:12px; line-height:16px;">
+                    Diese E-Mail wurde automatisch von der IBE-Schulungsplattform versendet.<br>
+                    Wenn Sie diese Benachrichtigungen nicht mehr erhalten moechten,
+                    wenden Sie sich bitte an Ihren Administrator.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        <!-- /Container -->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

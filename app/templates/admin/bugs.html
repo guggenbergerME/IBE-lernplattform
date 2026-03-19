@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block head %}
+<style>
+    .bug-container {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .bug-container h1 {
+        color: #0066cc;
+        margin-bottom: 24px;
+    }
+    .bug-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .bug-table th, .bug-table td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+    .bug-table th {
+        background: #0066cc;
+        color: #fff;
+        font-weight: 600;
+    }
+    .bug-table tr:hover {
+        background: #f0f7ff;
+    }
+    .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .badge-offen { background: #cce5ff; color: #004085; }
+    .badge-in-bearbeitung { background: #fff3cd; color: #856404; }
+    .badge-erledigt { background: #d4edda; color: #155724; }
+    .badge-niedrig { background: #e2e3e5; color: #383d41; }
+    .badge-mittel { background: #fff3cd; color: #856404; }
+    .badge-hoch { background: #f8d7da; color: #721c24; }
+    .badge-kritisch { background: #721c24; color: #fff; }
+    .back-link {
+        display: inline-block;
+        margin-bottom: 16px;
+        color: #0066cc;
+    }
+    .empty-msg {
+        text-align: center;
+        padding: 40px;
+        color: #888;
+        font-size: 16px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="bug-container">
+    <a href="/" class="back-link">&larr; Zurueck zur Startseite</a>
+    <h1>Bug-Reports</h1>
+
+    {% if reports %}
+    <table class="bug-table">
+        <thead>
+            <tr>
+                <th>Titel</th>
+                <th>Prioritaet</th>
+                <th>Status</th>
+                <th>Erstellt</th>
+                <th>Screenshot</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reports %}
+            <tr>
+                <td>
+                    <strong>{{ r.titel }}</strong>
+                    <br><small style="color:#666;">{{ r.beschreibung[:120] }}{% if r.beschreibung|length > 120 %}...{% endif %}</small>
+                </td>
+                <td><span class="badge badge-{{ r.prioritaet }}">{{ r.prioritaet }}</span></td>
+                <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+                <td style="white-space:nowrap;">{{ r.erstellt[:10] }}</td>
+                <td>
+                    {% if r.screenshot %}
+                    Ja
+                    {% else %}
+                    &mdash;
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-msg">Keine Bug-Reports vorhanden.</div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}IBE Lernplattform - Mitarbeiterschulungen{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Willkommen auf der Lernplattform</h1>
+        <p>I.B.E. Innovative Bauelemente &ndash; Ihre zentrale Plattform f&uuml;r Mitarbeiterschulungen und Weiterbildung.</p>
+        <a href="#kurse" class="btn btn-primary btn-lg">Kurse entdecken</a>
+    </div>
+</section>
+
+<!-- Kurse Section -->
+<section id="kurse" class="section" style="background: var(--bg-primary);">
+    <div class="container">
+        <h2 class="section-title">Aktuelle Kurse</h2>
+        <p class="section-subtitle">Finden Sie die passende Schulung f&uuml;r Ihren Arbeitsbereich.</p>
+
+        <div class="grid grid-4">
+            <!-- Kurs 1 -->
+            <div class="card">
+                <div class="course-card-img" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    &#9888;&#65039;
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Arbeitssicherheit</h3>
+                    <p class="card-text">Grundlagen der Arbeitssicherheit und Unfallverh&uuml;tung im Betrieb.</p>
+                    <p class="progress-text">Fortschritt: 75%</p>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 75%;"></div>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-sm">Zum Kurs</a>
+                </div>
+            </div>
+
+            <!-- Kurs 2 -->
+            <div class="card">
+                <div class="course-card-img" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    &#9989;
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Qualit&auml;tsmanagement</h3>
+                    <p class="card-text">ISO-Normen, Qualit&auml;tssicherung und Prozessoptimierung.</p>
+                    <p class="progress-text">Fortschritt: 40%</p>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 40%;"></div>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-sm">Zum Kurs</a>
+                </div>
+            </div>
+
+            <!-- Kurs 3 -->
+            <div class="card">
+                <div class="course-card-img" style="background: linear-gradient(135deg, #0066cc, #004d99);">
+                    &#128218;
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Produktschulung</h3>
+                    <p class="card-text">Produktwissen zu innovativen Bauelementen und Anwendungen.</p>
+                    <p class="progress-text">Fortschritt: 10%</p>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 10%;"></div>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-sm">Zum Kurs</a>
+                </div>
+            </div>
+
+            <!-- Kurs 4 -->
+            <div class="card">
+                <div class="course-card-img" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                    &#128293;
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Brandschutz</h3>
+                    <p class="card-text">Brandschutzordnung, Fluchtpl&auml;ne und richtiges Verhalten im Notfall.</p>
+                    <p class="progress-text">Fortschritt: 0%</p>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-sm">Zum Kurs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistik Section -->
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="grid grid-3">
+            <div class="stat-box">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Kurse verf&uuml;gbar</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">48</div>
+                <div class="stat-label">Teilnehmer</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">36</div>
+                <div class="stat-label">Stunden Lernmaterial</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="section" style="background: var(--bg-primary);">
+    <div class="container">
+        <h2 class="section-title">Warum unsere Lernplattform?</h2>
+        <p class="section-subtitle">Moderne Weiterbildung, die sich Ihrem Arbeitsalltag anpasst.</p>
+
+        <div class="grid grid-3">
+            <div class="feature-card">
+                <span class="feature-icon">&#128336;</span>
+                <h3>Flexibles Lernen</h3>
+                <p>Lernen Sie in Ihrem eigenen Tempo &ndash; jederzeit und &uuml;berall, auf jedem Ger&auml;t.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">&#127941;</span>
+                <h3>Zertifikate</h3>
+                <p>Erhalten Sie nach erfolgreichem Abschluss anerkannte Schulungszertifikate.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">&#128200;</span>
+                <h3>Fortschrittskontrolle</h3>
+                <p>Behalten Sie Ihren Lernfortschritt im Blick und setzen Sie dort fort, wo Sie aufgeh&ouml;rt haben.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

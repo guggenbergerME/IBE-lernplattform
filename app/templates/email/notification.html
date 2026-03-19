@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="margin:0 0 16px 0; color:#333333; font-size:20px;">
+  {{ titel | default("Benachrichtigung") }}
+</h2>
+
+<p style="margin:0 0 14px 0; color:#555555; font-size:15px; line-height:22px;">
+  Hallo {{ benutzername | default("Teilnehmer/in") }},
+</p>
+
+<p style="margin:0 0 14px 0; color:#555555; font-size:15px; line-height:22px;">
+  {{ nachricht | default("Sie haben eine neue Benachrichtigung von der IBE-Schulungsplattform erhalten.") }}
+</p>
+
+{% if detail %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;">
+  <tr>
+    <td style="background-color:#f8f9fa; border-left:4px solid #0066cc; padding:14px 18px;">
+      <p style="margin:0; color:#333333; font-size:14px; line-height:20px;">
+        {{ detail }}
+      </p>
+    </td>
+  </tr>
+</table>
+{% endif %}
+
+{% if action_url %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;">
+  <tr>
+    <td style="background-color:#0066cc; border-radius:4px;">
+      <a href="{{ action_url }}" target="_blank"
+         style="display:inline-block; padding:12px 28px; color:#ffffff; font-size:15px; font-weight:bold; text-decoration:none;">
+        {{ action_text | default("Details anzeigen") }}
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+
+<p style="margin:24px 0 0 0; color:#555555; font-size:15px; line-height:22px;">
+  Viele Gruesse<br>
+  <strong>Ihr IBE-Schulungsteam</strong>
+</p>
+{% endblock %}

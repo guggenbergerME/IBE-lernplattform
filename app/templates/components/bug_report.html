@@ -1,0 +1,160 @@
+<!-- Bug-Report Button (schwebend unten rechts) -->
+<button id="bugReportBtn" title="Bug melden"
+    style="
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 9998;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: none;
+        background-color: #0066cc;
+        color: #fff;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+    "
+    onclick="document.getElementById('bugReportModal').style.display='flex'">
+    &#x1F41B;
+</button>
+
+<!-- Bug-Report Modal / Overlay -->
+<div id="bugReportModal"
+    style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0,0,0,0.5);
+        align-items: center;
+        justify-content: center;
+    ">
+    <div style="
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        width: 90%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 32px;
+        position: relative;
+    ">
+        <!-- Schliessen -->
+        <button onclick="document.getElementById('bugReportModal').style.display='none'"
+            style="
+                position: absolute;
+                top: 12px;
+                right: 16px;
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                color: #666;
+                line-height: 1;
+            " title="Schliessen">&times;</button>
+
+        <h2 style="margin-bottom: 20px; color: #0066cc;">Bug melden</h2>
+
+        <form id="bugReportForm" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:14px;">
+            <label style="font-weight:600;">Titel
+                <input type="text" name="titel" required
+                    style="width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;margin-top:4px;font-size:14px;">
+            </label>
+
+            <label style="font-weight:600;">Beschreibung
+                <textarea name="beschreibung" rows="5" required
+                    style="width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;margin-top:4px;font-size:14px;resize:vertical;"></textarea>
+            </label>
+
+            <label style="font-weight:600;">Prioritaet
+                <select name="prioritaet"
+                    style="width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;margin-top:4px;font-size:14px;">
+                    <option value="niedrig">Niedrig</option>
+                    <option value="mittel" selected>Mittel</option>
+                    <option value="hoch">Hoch</option>
+                    <option value="kritisch">Kritisch</option>
+                </select>
+            </label>
+
+            <label style="font-weight:600;">Screenshot (optional)
+                <input type="file" name="screenshot" accept="image/*"
+                    style="width:100%;margin-top:4px;font-size:14px;">
+            </label>
+
+            <div id="bugReportMsg" style="display:none;padding:10px;border-radius:6px;font-size:14px;"></div>
+
+            <button type="submit"
+                style="
+                    padding: 10px 20px;
+                    background-color: #0066cc;
+                    color: #fff;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    transition: background-color 0.2s;
+                ">Absenden</button>
+        </form>
+    </div>
+</div>
+
+<script>
+(function() {
+    const form = document.getElementById('bugReportForm');
+    const msgBox = document.getElementById('bugReportMsg');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        msgBox.style.display = 'none';
+
+        const formData = new FormData(form);
+
+        try {
+            const res = await fetch('/api/bug-report', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+
+            if (res.ok && data.ok) {
+                msgBox.style.display = 'block';
+                msgBox.style.background = '#d4edda';
+                msgBox.style.color = '#155724';
+                msgBox.textContent = 'Bug-Report wurde gespeichert!';
+                form.reset();
+                setTimeout(function() {
+                    document.getElementById('bugReportModal').style.display = 'none';
+                    msgBox.style.display = 'none';
+                }, 2000);
+            } else {
+                msgBox.style.display = 'block';
+                msgBox.style.background = '#f8d7da';
+                msgBox.style.color = '#721c24';
+                msgBox.textContent = data.detail || 'Fehler beim Senden.';
+            }
+        } catch (err) {
+            msgBox.style.display = 'block';
+            msgBox.style.background = '#f8d7da';
+            msgBox.style.color = '#721c24';
+            msgBox.textContent = 'Netzwerkfehler: ' + err.message;
+        }
+    });
+
+    // Overlay schliessen bei Klick auf Hintergrund
+    document.getElementById('bugReportModal').addEventListener('click', function(e) {
+        if (e.target === this) this.style.display = 'none';
+    });
+
+    // Hover-Effekt fuer den Button
+    const btn = document.getElementById('bugReportBtn');
+    btn.addEventListener('mouseenter', function() { btn.style.transform = 'scale(1.1)'; });
+    btn.addEventListener('mouseleave', function() { btn.style.transform = 'scale(1)'; });
+})();
+</script>

@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "80:8000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    environment:
+      - ENV_FILE=.env
+      - DEV_MODE=${DEV_MODE:-false}
+      - SMTP_HOST=${SMTP_HOST:-localhost}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-schulung@ibe-innovativ.info}
+      - SMTP_TLS=${SMTP_TLS:-true}
+      - IMAP_HOST=${IMAP_HOST:-localhost}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_USER=${IMAP_USER:-}
+      - IMAP_PASS=${IMAP_PASS:-}
+      - IMAP_SSL=${IMAP_SSL:-true}
